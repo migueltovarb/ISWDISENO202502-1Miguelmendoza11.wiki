@@ -1,6 +1,6 @@
 # Historias de Usuario - Sistema de Inscripción Académica
 
-
+---
 
 ## Épica A: Descubrir y planear cursos
 

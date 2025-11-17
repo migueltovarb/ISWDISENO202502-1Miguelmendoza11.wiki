@@ -1,1 +1,1 @@
-<img width="2000" height="1000" alt="Diagrama de componentes Cursos Universitarios" src="https://github.com/user-attachments/assets/2c4b1f72-17d1-4f2a-85e5-4e712b13e292" />
+![Component Diagram1](https://github.com/user-attachments/assets/e4777a37-4069-4ff6-875f-57a387bcbe1f)

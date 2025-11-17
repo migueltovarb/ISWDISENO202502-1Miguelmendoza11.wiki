@@ -1,186 +1,194 @@
+## Requerimientos No Funcionales
 
+### RNF-01: Tiempo de respuesta
 
-## RNF-1: Rendimiento del sistema
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-1 |
-| **Nombre** | Rendimiento del sistema |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-01 |
+| **Nombre** | Tiempo de respuesta |
 | **Categoría** | Rendimiento |
-| **Descripción** | El sistema debe responder a consultas de búsqueda y filtrado de cursos en menos de 2 segundos para el 95% de las peticiones, y soportar al menos 5,000 usuarios concurrentes durante períodos pico de inscripción sin degradación significativa del servicio. |
-| **Prioridad** | Crítica |
-| **Métricas** | • Latencia p95 de búsqueda ≤ 2s<br>• Latencia p99 de búsqueda ≤ 4s<br>• Throughput mínimo: 5,000 usuarios concurrentes<br>• Degradación de rendimiento < 20% bajo carga pico<br>• Tiempo de respuesta promedio ≤ 1s |
-| **Criterios de Verificación** | • Pruebas de carga con JMeter o Gatling<br>• Monitoreo de latencias con APM (Application Performance Monitoring)<br>• Simulación de 5,000+ usuarios concurrentes<br>• Medición de percentiles p95 y p99 |
-| **Escenarios Relacionados** | EC02, EC03 |
+| **Descripción** | El sistema debe responder a consultas de usuarios en máximo 3 segundos bajo condiciones normales de operación, incluyendo búsquedas, consultas de horarios y operaciones de inscripción. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • 95% de las consultas responden en ≤ 3 segundos<br>• Búsquedas complejas no exceden 5 segundos<br>• Operaciones críticas (inscripción) responden en ≤ 2 segundos<br>• Tiempo de carga inicial de página ≤ 4 segundos<br>• Medición continua con alertas automáticas |
 
 ---
 
-## RNF-2: Disponibilidad
+### RNF-02: Concurrencia
 
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-2 |
-| **Nombre** | Disponibilidad |
-| **Categoría** | Disponibilidad |
-| **Descripción** | El sistema debe mantener una disponibilidad del 99.5% durante períodos de inscripción activa y 99% durante el resto del año académico, con ventanas de mantenimiento programadas fuera de horarios críticos. |
-| **Prioridad** | Crítica |
-| **Métricas** | • Uptime durante inscripción: ≥ 99.5% (máximo 3.6 horas downtime/mes)<br>• Uptime resto del año: ≥ 99% (máximo 7.2 horas downtime/mes)<br>• MTBF (Mean Time Between Failures) ≥ 720 horas<br>• MTTR (Mean Time To Repair) ≤ 2 horas<br>• Ventanas de mantenimiento: solo fuera de 6am-11pm |
-| **Criterios de Verificación** | • Monitoreo 24/7 con herramientas de uptime<br>• Alertas automáticas ante caídas<br>• Registro de incidentes y tiempos de resolución<br>• Reportes mensuales de disponibilidad |
-| **Escenarios Relacionados** | EC05 |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-02 |
+| **Nombre** | Concurrencia |
+| **Categoría** | Rendimiento |
+| **Descripción** | El sistema debe soportar al menos 1000 usuarios simultáneos durante períodos de alta demanda como apertura de inscripciones, manteniendo funcionalidad completa y tiempos de respuesta aceptables. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Soporte garantizado para 1000 usuarios concurrentes<br>• Degradación controlada con más de 1500 usuarios<br>• Cola de espera automática durante picos de 2000+ usuarios<br>• Monitoreo en tiempo real de carga del sistema<br>• Pruebas de carga regulares documentadas |
 
 ---
 
-## RNF-3: Escalabilidad
+### RNF-03: Escalabilidad
 
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-3 |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-03 |
 | **Nombre** | Escalabilidad |
-| **Categoría** | Escalabilidad |
-| **Descripción** | El sistema debe ser capaz de escalar horizontalmente para manejar aumentos de carga durante períodos de inscripción masiva, soportando hasta 10,000 usuarios concurrentes sin necesidad de rediseño arquitectónico. |
-| **Prioridad** | Alta |
-| **Métricas** | • Capacidad máxima: 10,000 usuarios concurrentes<br>• Tiempo de escalado automático: ≤ 5 minutos<br>• Eficiencia de escalado: lineal hasta 10x carga base<br>• Tasa de error durante escalado: < 2%<br>• Arquitectura stateless para escalado horizontal |
-| **Criterios de Verificación** | • Pruebas de escalabilidad progresiva<br>• Validación de auto-scaling en cloud<br>• Medición de degradación durante escalado<br>• Verificación de arquitectura stateless |
-| **Escenarios Relacionados** | EC04 |
-
----
-
-## RNF-4: Seguridad de datos
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-4 |
-| **Nombre** | Seguridad de datos |
-| **Categoría** | Seguridad |
-| **Descripción** | El sistema debe implementar encriptación TLS 1.3 para datos en tránsito, encriptación AES-256 para datos sensibles en reposo, y cumplir con estándares de protección de datos personales según normativa local vigente. |
-| **Prioridad** | Crítica |
-| **Métricas** | • Encriptación en tránsito: TLS 1.3<br>• Encriptación en reposo: AES-256<br>• Cumplimiento: GDPR, LOPD o normativa local<br>• Rotación de claves: cada 90 días<br>• Auditorías de seguridad: trimestrales<br>• Vulnerabilidades críticas: 0 |
-| **Criterios de Verificación** | • Escaneo de vulnerabilidades con OWASP ZAP<br>• Auditorías de seguridad externas<br>• Verificación de certificados SSL/TLS<br>• Pruebas de penetración anuales<br>• Cumplimiento de checklist de seguridad |
-| **Escenarios Relacionados** | EC01, EC07, EC08 |
-
----
-
-## RNF-5: Usabilidad
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-5 |
-| **Nombre** | Usabilidad |
-| **Categoría** | Usabilidad |
-| **Descripción** | El sistema debe ser intuitivo para usuarios sin capacitación previa, con un tiempo máximo de 5 minutos para que un estudiante nuevo complete su primera inscripción, y proporcionar retroalimentación clara en menos de 1 segundo para cada acción del usuario. |
-| **Prioridad** | Alta |
-| **Métricas** | • Tiempo de primera inscripción: ≤ 5 minutos<br>• Tiempo de respuesta UI: ≤ 1s<br>• Tasa de éxito en primera inscripción: ≥ 95%<br>• Tasa de abandono: ≤ 10%<br>• SUS (System Usability Scale): ≥ 80<br>• Clics promedio para inscripción: ≤ 10 |
-| **Criterios de Verificación** | • Pruebas de usabilidad con usuarios reales<br>• Encuestas SUS post-uso<br>• Análisis de flujos de usuario (analytics)<br>• Medición de tasas de abandono<br>• Pruebas A/B de interfaces |
-| **Escenarios Relacionados** | EC10 |
-
----
-
-## RNF-6: Compatibilidad multiplataforma
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-6 |
-| **Nombre** | Compatibilidad multiplataforma |
-| **Categoría** | Compatibilidad |
-| **Descripción** | El sistema debe funcionar correctamente en navegadores modernos (Chrome, Firefox, Safari, Edge - últimas 2 versiones), dispositivos móviles iOS 14+ y Android 10+, y adaptarse responsivamente a resoluciones desde 320px hasta 4K. |
-| **Prioridad** | Alta |
-| **Métricas** | • Navegadores soportados: Chrome, Firefox, Safari, Edge (últimas 2 versiones)<br>• Móviles: iOS 14+, Android 10+<br>• Resoluciones: 320px - 3840px (4K)<br>• Tasa de compatibilidad: 100% en navegadores soportados<br>• Tiempo de carga móvil: ≤ 3s en 4G |
-| **Criterios de Verificación** | • Pruebas en BrowserStack o similar<br>• Validación responsive en múltiples dispositivos<br>• Pruebas de rendimiento móvil con Lighthouse<br>• Verificación de funcionalidad en cada plataforma |
-| **Escenarios Relacionados** | — |
-
----
-
-## RNF-7: Mantenibilidad
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-7 |
-| **Nombre** | Mantenibilidad |
-| **Categoría** | Mantenibilidad |
-| **Descripción** | El código del sistema debe seguir estándares de desarrollo establecidos (Clean Code, SOLID), mantener cobertura de pruebas unitarias superior al 80%, y estar documentado con comentarios y documentación técnica actualizada. |
+| **Categoría** | Rendimiento |
+| **Descripción** | La plataforma debe poder escalar horizontalmente para manejar aumentos del 50% en la carga de usuarios y datos sin requerir modificaciones arquitectónicas significativas. |
 | **Prioridad** | Media |
-| **Métricas** | • Cobertura de pruebas unitarias: ≥ 80%<br>• Cobertura de pruebas de integración: ≥ 60%<br>• Complejidad ciclomática: ≤ 10 por función<br>• Deuda técnica: ≤ 5% del tiempo de desarrollo<br>• Documentación: 100% de APIs públicas<br>• Code smells críticos: 0 |
-| **Criterios de Verificación** | • Análisis estático con SonarQube<br>• Revisiones de código (code reviews)<br>• Medición de cobertura con herramientas CI/CD<br>• Auditorías de documentación<br>• Métricas de complejidad |
-| **Escenarios Relacionados** | — |
+| **Criterios de Aceptación** | • Arquitectura que soporte escalamiento horizontal<br>• Balanceadores de carga configurados<br>• Base de datos con capacidad de réplicas<br>• Contenedores o microservicios para fácil escalamiento<br>• Plan de escalamiento documentado y probado |
 
 ---
 
-## RNF-8: Integridad de datos
+### RNF-04: Cifrado de datos
 
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-8 |
-| **Nombre** | Integridad de datos |
-| **Categoría** | Integridad |
-| **Descripción** | El sistema debe garantizar consistencia transaccional en operaciones críticas (inscripciones, pagos), implementar respaldos automáticos diarios con retención de 30 días, y mantener auditoría completa de todas las transacciones académicas y financieras. |
-| **Prioridad** | Crítica |
-| **Métricas** | • Tasa de overbooking: 0%<br>• Consistencia transaccional: 100% (ACID)<br>• Frecuencia de backups: diaria<br>• Retención de backups: 30 días<br>• RPO (Recovery Point Objective): 1 hora<br>• Auditoría: 100% de transacciones críticas<br>• Retención de auditoría: 12 meses |
-| **Criterios de Verificación** | • Pruebas de concurrencia y race conditions<br>• Validación de backups con restauraciones de prueba<br>• Auditorías de integridad referencial<br>• Verificación de logs de auditoría<br>• Pruebas de rollback transaccional |
-| **Escenarios Relacionados** | EC06, EC13 |
-
----
-
-## RNF-9: Interoperabilidad
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | RNF-9 |
-| **Nombre** | Interoperabilidad |
-| **Categoría** | Interoperabilidad |
-| **Descripción** | El sistema debe exponer APIs RESTful documentadas con OpenAPI/Swagger para integración con sistemas institucionales existentes (ERP académico, sistema financiero, directorio de usuarios), y soportar formatos estándar de intercambio (JSON, XML, CSV, iCalendar). |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-04 |
+| **Nombre** | Cifrado de datos |
+| **Categoría** | Seguridad |
+| **Descripción** | Toda información sensible debe transmitirse usando protocolos seguros (HTTPS/TLS 1.3) y almacenarse encriptada en base de datos, especialmente datos personales, académicos y de pago. |
 | **Prioridad** | Alta |
-| **Métricas** | • APIs documentadas: 100% con OpenAPI 3.0<br>• Formatos soportados: JSON, XML, CSV, iCalendar (RFC 5545)<br>• Versionado de API: semántico (semver)<br>• Tiempo de respuesta API: p95 ≤ 500ms<br>• Tasa de error API: < 1%<br>• Integraciones activas: ERP, financiero, IdP |
-| **Criterios de Verificación** | • Validación de documentación OpenAPI<br>• Pruebas de integración con sistemas externos<br>• Verificación de formatos de salida<br>• Pruebas de compatibilidad de versiones<br>• Monitoreo de uso de APIs |
-| **Escenarios Relacionados** | — |
+| **Criterios de Aceptación** | • HTTPS obligatorio en todas las comunicaciones<br>• TLS 1.3 como estándar mínimo<br>• Cifrado AES-256 para datos en reposo<br>• Certificados SSL válidos y renovación automática<br>• Auditorías de seguridad regulares documentadas |
 
 ---
 
-## RNF-10: Recuperación ante desastres
+### RNF-05: Protección de datos personales
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-05 |
+| **Nombre** | Protección de datos personales |
+| **Categoría** | Seguridad |
+| **Descripción** | El sistema debe cumplir con normativas de protección de datos (GDPR, LOPD) implementando consentimientos explícitos, derecho al olvido y políticas de retención de datos. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Consentimientos explícitos para tratamiento de datos<br>• Funcionalidad de exportación y eliminación de datos personales<br>• Políticas de retención configurables por tipo de dato<br>• Logs de acceso y modificación de datos personales<br>• Cumplimiento verificable con auditorías externas |
+
+---
+
+### RNF-06: Autenticación segura
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-06 |
+| **Nombre** | Autenticación segura |
+| **Categoría** | Seguridad |
+| **Descripción** | Implementación de políticas de contraseñas seguras, autenticación de dos factores opcional, y medidas contra ataques de fuerza bruta y suplantación de identidad. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Políticas de contraseña: mínimo 8 caracteres, mayúsculas, números<br>• 2FA opcional via SMS o aplicación autenticadora<br>• Bloqueo tras 5 intentos fallidos por 15 minutos<br>• Detección de patrones de ataques automatizados<br>• Notificación de accesos desde nuevos dispositivos |
+
+---
+
+### RNF-07: Disponibilidad del sistema
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-07 |
+| **Nombre** | Disponibilidad del sistema |
+| **Categoría** | Disponibilidad |
+| **Descripción** | El sistema debe mantener 99.5% de disponibilidad durante horarios académicos (6AM-10PM), con tolerancia a fallos y recuperación automática ante interrupciones menores. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • 99.5% uptime medido mensualmente<br>• Tiempo máximo de downtime: 4 horas por mes<br>• Recuperación automática ante fallos menores<br>• Mantenimientos programados fuera de horario académico<br>• Monitoreo 24/7 con alertas automáticas |
+
+---
+
+### RNF-08: Respaldos
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-08 |
+| **Nombre** | Respaldos |
+| **Categoría** | Disponibilidad |
+| **Descripción** | Se deben realizar respaldos automáticos diarios de la base de datos con retención de 30 días, respaldos semanales con retención de 6 meses, y procedimientos de recuperación probados regularmente. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Respaldos automáticos diarios a las 2AM<br>• Respaldos incrementales cada 6 horas durante horarios críticos<br>• Almacenamiento en ubicación geográfica diferente<br>• Pruebas de recuperación mensuales documentadas<br>• RTO (Recovery Time Objective) ≤ 4 horas |
+
+---
+
+### RNF-09: Interfaz intuitiva
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-09 |
+| **Nombre** | Interfaz intuitiva |
+| **Categoría** | Usabilidad |
+| **Descripción** | La interfaz debe ser fácil de usar para usuarios con conocimientos básicos de informática, siguiendo principios de UX y permitiendo completar tareas principales en máximo 3 clics. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Tareas principales completables en ≤ 3 clics<br>• Navegación consistente en todas las secciones<br>• Mensajes de error claros y orientación para solucionarlos<br>• Pruebas de usabilidad con usuarios reales<br>• Tiempo promedio de aprendizaje ≤ 30 minutos |
+
+---
+
+### RNF-10: Accesibilidad
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | RNF-10 |
-| **Nombre** | Recuperación ante desastres |
-| **Categoría** | Recuperación |
-| **Descripción** | El sistema debe contar con plan de recuperación ante desastres (DRP) con RTO (Recovery Time Objective) de 4 horas y RPO (Recovery Point Objective) de 1 hora, incluyendo réplicas geográficamente distribuidas y procedimientos documentados de restauración. |
+| **Nombre** | Accesibilidad |
+| **Categoría** | Usabilidad |
+| **Descripción** | El sistema debe cumplir estándares de accesibilidad web WCAG 2.1 nivel AA para garantizar usabilidad por personas con discapacidades, incluyendo navegación por teclado y compatibilidad con lectores de pantalla. |
+| **Prioridad** | Media |
+| **Criterios de Aceptación** | • Cumplimiento verificable con WCAG 2.1 AA<br>• Navegación completa mediante teclado<br>• Compatibilidad con lectores de pantalla principales<br>• Contraste de colores adecuado (ratio 4.5:1 mínimo)<br>• Pruebas con usuarios con discapacidades documentadas |
+
+---
+
+### RNF-11: Compatibilidad
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-11 |
+| **Nombre** | Compatibilidad |
+| **Categoría** | Usabilidad |
+| **Descripción** | La plataforma debe funcionar correctamente en los navegadores web principales (Chrome, Firefox, Safari, Edge) en sus versiones más recientes y al menos 2 versiones anteriores. |
 | **Prioridad** | Alta |
-| **Métricas** | • RTO (Recovery Time Objective): ≤ 4 horas<br>• RPO (Recovery Point Objective): ≤ 1 hora<br>• Réplicas geográficas: mínimo 2 regiones<br>• Frecuencia de pruebas DRP: semestral<br>• Tiempo de failover: ≤ 15 minutos<br>• Documentación DRP: actualizada trimestralmente |
-| **Criterios de Verificación** | • Simulacros de desastre semestrales<br>• Pruebas de failover automático<br>• Validación de réplicas geográficas<br>• Auditoría de procedimientos DRP<br>• Medición de tiempos de recuperación |
-| **Escenarios Relacionados** | — |
+| **Criterios de Aceptación** | • Funcionalidad completa en Chrome, Firefox, Safari, Edge<br>• Soporte para versiones actuales y 2 anteriores<br>• Graceful degradation en navegadores no soportados<br>• Pruebas automatizadas cross-browser<br>• Advertencias claras sobre navegadores no compatibles |
 
 ---
 
-## Resumen por Categoría
+### RNF-12: Responsividad
 
-| Categoría | Cantidad de RNF | Prioridad Dominante |
-|-----------|-----------------|---------------------|
-| Rendimiento | 1 | Crítica |
-| Disponibilidad | 1 | Crítica |
-| Escalabilidad | 1 | Alta |
-| Seguridad | 1 | Crítica |
-| Usabilidad | 1 | Alta |
-| Compatibilidad | 1 | Alta |
-| Mantenibilidad | 1 | Media |
-| Integridad | 1 | Crítica |
-| Interoperabilidad | 1 | Alta |
-| Recuperación | 1 | Alta |
-| **Total** | **10** | — |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-12 |
+| **Nombre** | Responsividad |
+| **Categoría** | Usabilidad |
+| **Descripción** | El sistema debe ser completamente funcional en dispositivos móviles y tablets, adaptando la interfaz automáticamente a diferentes tamaños de pantalla manteniendo usabilidad óptima. |
+| **Prioridad** | Alta |
+| **Criterios de Aceptación** | • Diseño responsive para pantallas 320px-4K<br>• Funcionalidad completa en dispositivos móviles y tablets<br>• Elementos tactiles de tamaño adecuado (mín 44px)<br>• Carga optimizada para conexiones móviles<br>• Pruebas en dispositivos físicos representativos |
 
 ---
 
-## Métricas Clave
+### RNF-13: Documentación
 
-| Métrica | Valor Objetivo | RNF Relacionado |
-|---------|----------------|-----------------|
-| Latencia p95 | ≤ 2s | RNF-1 |
-| Uptime (inscripción) | ≥ 99.5% | RNF-2 |
-| Usuarios concurrentes | 10,000 | RNF-3 |
-| Encriptación | TLS 1.3 + AES-256 | RNF-4 |
-| Tiempo primera inscripción | ≤ 5 min | RNF-5 |
-| Cobertura de pruebas | ≥ 80% | RNF-7 |
-| Tasa de overbooking | 0% | RNF-8 |
-| RTO | ≤ 4 horas | RNF-10 |
-| RPO | ≤ 1 hora | RNF-10 |
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-13 |
+| **Nombre** | Documentación |
+| **Categoría** | Mantenibilidad |
+| **Descripción** | El código, arquitectura del sistema y procedimientos operativos deben estar completamente documentados para facilitar mantenimiento, actualizaciones y transferencia de conocimiento entre equipos. |
+| **Prioridad** | Media |
+| **Criterios de Aceptación** | • Documentación técnica completa y actualizada<br>• Comentarios en código para funciones complejas<br>• Diagramas de arquitectura y flujos de datos<br>• Manuales de usuario y administración<br>• Documentación de APIs con ejemplos |
 
 ---
 
+### RNF-14: Modularidad
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-14 |
+| **Nombre** | Modularidad |
+| **Categoría** | Mantenibilidad |
+| **Descripción** | El sistema debe tener una arquitectura modular que permita actualizaciones, mantenimiento y extensiones de funcionalidad sin afectar otros componentes del sistema. |
+| **Prioridad** | Media |
+| **Criterios de Aceptación** | • Arquitectura basada en módulos o microservicios<br>• Acoplamiento bajo entre componentes<br>• APIs bien definidas entre módulos<br>• Posibilidad de actualizar módulos independientemente<br>• Pruebas unitarias por módulo ≥ 80% cobertura |
+
+---
+
+### RNF-15: Logs del sistema
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | RNF-15 |
+| **Nombre** | Logs del sistema |
+| **Categoría** | Mantenibilidad |
+| **Descripción** | El sistema debe generar logs detallados de todas las operaciones importantes para monitoreo, auditoría y resolución de problemas, con diferentes niveles de logging y rotación automática. |
+| **Prioridad** | Media |
+| **Criterios de Aceptación** | • Logs estructurados con niveles: ERROR, WARN, INFO, DEBUG<br>• Registro de todas las operaciones de inscripción y cambios<br>• Rotación automática de logs por tamaño y fecha<br>• Centralización de logs para análisis<br>• Retención configurable según criticidad |

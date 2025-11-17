@@ -1,12 +1,11 @@
-# Escenarios de Calidad (EC) - Sistema de Inscripción Académica
-
+# Escenarios de Calidad
 
 ## EC-01: Autenticación requerida para acceder
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-01 |
-| **Atributo de Calidad** | Seguridad (RNF01) |
+| **Atributo de Calidad** | Seguridad (RNF06) |
 | **Escenario** | Un usuario intenta usar el sistema sin haber iniciado sesión |
 | **Estímulo** | El usuario intenta acceder a cualquier funcionalidad del sistema sin credenciales |
 | **Fuente del Estímulo** | Usuario no autenticado |
@@ -19,246 +18,238 @@
 
 ## EC-02: Tiempo de respuesta en búsqueda de cursos
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-02 |
-| **Atributo de Calidad** | Desempeño (RNF02) |
-| **Escenario** | Un estudiante busca cursos disponibles usando filtros múltiples |
-| **Estímulo** | El estudiante ingresa términos de búsqueda y aplica filtros (horario, créditos, modalidad) |
+| **Atributo de Calidad** | Rendimiento (RNF01) |
+| **Escenario** | Un estudiante busca cursos usando filtros bajo condiciones normales |
+| **Estímulo** | Estudiante realiza búsqueda con múltiples criterios (nombre, facultad, créditos) |
 | **Fuente del Estímulo** | Estudiante autenticado |
-| **Entorno** | Sistema operando con carga normal (100 usuarios concurrentes) |
-| **Artefacto** | Motor de búsqueda y base de datos de cursos |
-| **Respuesta** | El sistema retorna resultados filtrados y ordenados |
-| **Medida de Respuesta** | • Los resultados se muestran en menos de 2 segundos<br>• Se despliegan todos los cursos que cumplen los criterios<br>• El conteo de resultados es preciso<br>• La interfaz permanece responsiva durante la búsqueda |
+| **Entorno** | Sistema con carga normal (menos de 500 usuarios concurrentes) |
+| **Artefacto** | Módulo de búsqueda de cursos y base de datos |
+| **Respuesta** | El sistema procesa la búsqueda y devuelve resultados paginados |
+| **Medida de Respuesta** | • 95% de las búsquedas responden en ≤ 3 segundos<br>• Resultados mostrados con paginación de 20 cursos<br>• Mensaje de "cargando" visible durante procesamiento<br>• Timeout después de 10 segundos con mensaje de error |
 
 ---
 
-## EC-03: Disponibilidad del sistema durante inscripciones
+## EC-03: Concurrencia durante inscripciones masivas
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-03 |
-| **Atributo de Calidad** | Disponibilidad (RNF03) |
-| **Escenario** | Período de inscripciones con alta demanda simultánea |
-| **Estímulo** | 1000+ estudiantes intentan acceder e inscribirse simultáneamente |
-| **Fuente del Estímulo** | Múltiples estudiantes en horario pico de inscripción |
-| **Entorno** | Primer día de inscripciones, carga máxima esperada |
-| **Artefacto** | Infraestructura completa del sistema (servidores, balanceadores, BD) |
-| **Respuesta** | El sistema mantiene servicio continuo sin interrupciones |
-| **Medida de Respuesta** | • Disponibilidad del 99.9% durante el período crítico<br>• Tiempo máximo de inactividad: 5 minutos por mes<br>• No hay pérdida de datos de inscripciones<br>• Los usuarios reciben confirmación de todas las operaciones |
+| **Atributo de Calidad** | Rendimiento (RNF02) |
+| **Escenario** | Múltiples estudiantes intentan inscribirse simultáneamente durante apertura de inscripciones |
+| **Estímulo** | 1000 estudiantes acceden al sistema simultáneamente para inscribirse |
+| **Fuente del Estímulo** | Estudiantes durante período de alta demanda |
+| **Entorno** | Apertura oficial del período de inscripciones |
+| **Artefacto** | Sistema completo incluyendo servidores web y base de datos |
+| **Respuesta** | El sistema mantiene funcionalidad completa para todos los usuarios |
+| **Medida de Respuesta** | • Soporta 1000 usuarios concurrentes sin degradación<br>• 95% de inscripciones procesadas exitosamente<br>• Cola de espera automática si se excede capacidad<br>• Tiempos de respuesta ≤ 5 segundos durante picos |
 
 ---
 
-## EC-04: Integridad en validación de prerrequisitos
+## EC-04: Escalabilidad ante crecimiento de usuarios
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-04 |
-| **Atributo de Calidad** | Integridad (RNF04) |
-| **Escenario** | Un estudiante intenta inscribirse a un curso sin cumplir prerrequisitos |
-| **Estímulo** | El estudiante selecciona un curso para el cual no ha aprobado los prerrequisitos |
-| **Fuente del Estímulo** | Estudiante autenticado |
-| **Entorno** | Sistema operando normalmente con historial académico cargado |
-| **Artefacto** | Motor de validación de reglas académicas y base de datos de historial |
-| **Respuesta** | El sistema impide la inscripción y muestra los prerrequisitos faltantes |
-| **Medida de Respuesta** | • La validación ocurre en tiempo real (< 1 segundo)<br>• Se muestra lista exacta de prerrequisitos no cumplidos<br>• No se permite inscripción sin aprobación de coordinador<br>• El mensaje indica el proceso de solicitud de excepción |
-
----
-
-## EC-05: Seguridad en transacciones de pago
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | EC-05 |
-| **Atributo de Calidad** | Seguridad (RNF01) |
-| **Escenario** | Un estudiante realiza el pago de matrícula en línea |
-| **Estímulo** | El estudiante confirma el pago y es redirigido a la pasarela de pagos |
-| **Fuente del Estímulo** | Estudiante autenticado con inscripción pendiente de pago |
-| **Entorno** | Sistema en operación normal con conexión a pasarela externa |
-| **Artefacto** | Módulo de pagos, pasarela de pago externa y sistema de encriptación |
-| **Respuesta** | El sistema procesa el pago de forma segura y actualiza el estado |
-| **Medida de Respuesta** | • Todos los datos sensibles viajan encriptados (TLS 1.3)<br>• No se almacenan datos de tarjeta en el sistema<br>• Se registra auditoría completa de la transacción<br>• Confirmación enviada por correo en menos de 30 segundos |
-
----
-
-## EC-06: Consistencia en asignación de cupos
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | EC-06 |
-| **Atributo de Calidad** | Integridad/Consistencia (RNF04) |
-| **Escenario** | Múltiples estudiantes intentan inscribirse al último cupo disponible simultáneamente |
-| **Estímulo** | 10 estudiantes hacen clic en "inscribir" al mismo tiempo para un curso con 1 cupo |
-| **Fuente del Estímulo** | Múltiples estudiantes autenticados |
-| **Entorno** | Sistema con alta concurrencia en inscripciones |
-| **Artefacto** | Motor de inscripción, control de concurrencia y base de datos |
-| **Respuesta** | Solo un estudiante obtiene el cupo, los demás reciben opción de lista de espera |
-| **Medida de Respuesta** | • Solo 1 inscripción exitosa, sin sobrecupo<br>• Los otros 9 reciben mensaje instantáneo de cupo agotado<br>• Se ofrece automáticamente unirse a lista de espera<br>• No hay inconsistencias en el conteo de cupos |
-
----
-
-## EC-07: Accesibilidad para usuarios con discapacidad
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | EC-07 |
-| **Atributo de Calidad** | Accesibilidad (RNF05) |
-| **Escenario** | Un usuario con lector de pantalla navega por el sistema |
-| **Estímulo** | El usuario intenta buscar cursos, ver detalles e inscribirse usando solo teclado y lector |
-| **Fuente del Estímulo** | Usuario con discapacidad visual |
-| **Entorno** | Sistema en operación normal, usuario con tecnología asistiva |
-| **Artefacto** | Interfaz de usuario completa y componentes interactivos |
-| **Respuesta** | El sistema permite navegación completa y operación de todas las funciones |
-| **Medida de Respuesta** | • Cumplimiento WCAG 2.1 nivel AA al 100%<br>• Todos los elementos tienen etiquetas ARIA apropiadas<br>• Navegación por teclado funciona en toda la aplicación<br>• Contraste de colores cumple ratio mínimo 4.5:1 |
-
----
-
-## EC-08: Escalabilidad en períodos pico
-
-| Atributo | Descripción |
-|----------|-------------|
-| **Identificador** | EC-08 |
-| **Atributo de Calidad** | Escalabilidad (RNF06) |
-| **Escenario** | Incremento súbito de usuarios durante apertura de inscripciones |
-| **Estímulo** | El número de usuarios concurrentes pasa de 100 a 2000 en 5 minutos |
-| **Fuente del Estímulo** | Estudiantes accediendo masivamente al inicio del período |
-| **Entorno** | Primer minuto de apertura oficial de inscripciones |
-| **Artefacto** | Infraestructura de servidores, balanceadores y bases de datos |
+| **Atributo de Calidad** | Escalabilidad (RNF03) |
+| **Escenario** | La universidad aumenta su matrícula en 50% para el próximo semestre |
+| **Estímulo** | Incremento del 50% en número de usuarios activos del sistema |
+| **Fuente del Estímulo** | Crecimiento institucional de la universidad |
+| **Entorno** | Operación normal con mayor carga de usuarios |
+| **Artefacto** | Infraestructura completa del sistema |
 | **Respuesta** | El sistema escala automáticamente para manejar la carga adicional |
-| **Medida de Respuesta** | • Los tiempos de respuesta aumentan máximo 50% (de 2 a 3 segundos)<br>• No hay errores por timeout o sobrecarga<br>• El auto-escalado se activa en menos de 2 minutos<br>• Todos los usuarios pueden completar sus inscripciones |
+| **Medida de Respuesta** | • Maneja aumento del 50% sin modificaciones arquitectónicas<br>• Tiempos de respuesta se mantienen dentro de límites establecidos<br>• Escalamiento automático de recursos en menos de 5 minutos<br>• Disponibilidad del sistema se mantiene ≥ 99.5% |
 
 ---
 
-## EC-09: Recuperabilidad ante fallos
+## EC-05: Transmisión segura de datos personales
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | EC-05 |
+| **Atributo de Calidad** | Seguridad (RNF04) |
+| **Escenario** | Un estudiante envía datos personales durante el proceso de registro |
+| **Estímulo** | Estudiante completa formulario de registro con información personal y académica |
+| **Fuente del Estímulo** | Estudiante nuevo registrándose en el sistema |
+| **Entorno** | Transmisión de datos a través de internet público |
+| **Artefacto** | Sistema de comunicaciones y módulo de registro |
+| **Respuesta** | Los datos son transmitidos usando protocolos de cifrado seguros |
+| **Medida de Respuesta** | • 100% de transmisiones usan HTTPS/TLS 1.3<br>• Certificados SSL válidos y actualizados<br>• Datos encriptados en tránsito con AES-256<br>• Verificación de integridad de datos al recibir |
+
+---
+
+## EC-06: Cumplimiento de derecho al olvido
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | EC-06 |
+| **Atributo de Calidad** | Seguridad (RNF05) |
+| **Escenario** | Un ex-estudiante solicita la eliminación completa de sus datos personales |
+| **Estímulo** | Ex-estudiante envía solicitud formal de eliminación de datos según GDPR |
+| **Fuente del Estímulo** | Ex-estudiante ejerciendo derecho al olvido |
+| **Entorno** | Sistema en operación normal con solicitud de eliminación |
+| **Artefacto** | Sistema de gestión de datos personales y base de datos |
+| **Respuesta** | El sistema elimina todos los datos personales según normativas |
+| **Medida de Respuesta** | • Datos personales eliminados completamente en ≤ 30 días<br>• Confirmación por escrito enviada al solicitante<br>• Logs de eliminación generados para auditoría<br>• Solo se conservan datos requeridos por ley |
+
+---
+
+## EC-07: Bloqueo por intentos de acceso fallidos
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | EC-07 |
+| **Atributo de Calidad** | Seguridad (RNF06) |
+| **Escenario** | Un usuario intenta acceder múltiples veces con credenciales incorrectas |
+| **Estímulo** | Usuario ingresa contraseña incorrecta 5 veces consecutivas |
+| **Fuente del Estímulo** | Usuario con credenciales incorrectas o atacante |
+| **Entorno** | Sistema funcionando normalmente |
+| **Artefacto** | Módulo de autenticación y sistema de seguridad |
+| **Respuesta** | El sistema bloquea temporalmente la cuenta |
+| **Medida de Respuesta** | • Cuenta bloqueada automáticamente por 15 minutos<br>• Notificación por email al propietario de la cuenta<br>• Registro del incidente en logs de seguridad<br>• Mensaje claro sobre el tiempo de bloqueo |
+
+---
+
+## EC-08: Recuperación ante falla de servidor
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | EC-08 |
+| **Atributo de Calidad** | Disponibilidad (RNF07) |
+| **Escenario** | El servidor principal falla durante horario académico |
+| **Estímulo** | Falla completa de hardware del servidor principal |
+| **Fuente del Estímulo** | Falla de hardware no programada |
+| **Entorno** | Horario académico pico (6AM-10PM) con usuarios activos |
+| **Artefacto** | Sistema completo y infraestructura de respaldo |
+| **Respuesta** | El sistema se recupera usando mecanismos de tolerancia a fallos |
+| **Medida de Respuesta** | • Disponibilidad del 99.5% mantenida durante horarios académicos<br>• Tiempo de recuperación ≤ 5 minutos usando servidor de respaldo<br>• Notificación automática al equipo técnico<br>• Sin pérdida de datos durante la transición |
+
+---
+
+## EC-09: Recuperación de datos desde respaldos
+
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-09 |
-| **Atributo de Calidad** | Confiabilidad/Recuperabilidad (RNF07) |
-| **Escenario** | Fallo del servidor principal durante proceso de inscripción |
-| **Estímulo** | El servidor principal de aplicación se cae inesperadamente |
-| **Fuente del Estímulo** | Fallo de hardware o software en servidor |
-| **Entorno** | Sistema en operación con múltiples usuarios activos |
-| **Artefacto** | Sistema completo, servidor de respaldo y mecanismos de failover |
-| **Respuesta** | El sistema se recupera automáticamente y preserva datos en proceso |
-| **Medida de Respuesta** | • El failover ocurre en menos de 30 segundos<br>• No hay pérdida de inscripciones confirmadas<br>• Las transacciones en proceso se revierten o completan correctamente<br>• Los usuarios son notificados del estado de sus operaciones |
+| **Atributo de Calidad** | Disponibilidad (RNF08) |
+| **Escenario** | Pérdida completa de datos por falla catastrófica del servidor |
+| **Estímulo** | Falla del disco duro principal con corrupción total de datos |
+| **Fuente del Estímulo** | Falla crítica de hardware en servidor de base de datos |
+| **Entorno** | Emergencia con pérdida total de datos primarios |
+| **Artefacto** | Base de datos principal y sistema de respaldos |
+| **Respuesta** | El sistema se recupera completamente usando respaldos automáticos |
+| **Medida de Respuesta** | • Recuperación completa en ≤ 4 horas usando respaldos diarios<br>• Pérdida máxima de 24 horas de datos<br>• Integridad de datos verificada tras recuperación<br>• Sistema operativo completamente funcional post-recuperación |
 
 ---
 
-## EC-10: Usabilidad en dispositivos móviles
+## EC-10: Facilidad de uso para usuario nuevo
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-10 |
-| **Atributo de Calidad** | Usabilidad (RNF08) |
-| **Escenario** | Un estudiante utiliza la aplicación móvil para inscribirse |
-| **Estímulo** | El estudiante accede desde smartphone con pantalla de 5 pulgadas |
-| **Fuente del Estímulo** | Estudiante autenticado en dispositivo móvil |
-| **Entorno** | Conexión móvil (4G) con ancho de banda variable |
-| **Artefacto** | Aplicación móvil y diseño responsivo |
-| **Respuesta** | La interfaz se adapta y todas las funciones son accesibles |
-| **Medida de Respuesta** | • Todas las funciones disponibles en versión móvil<br>• Elementos táctiles tienen tamaño mínimo 44x44px<br>• El contenido es legible sin hacer zoom<br>• La navegación es intuitiva con menos de 3 toques para funciones clave |
+| **Atributo de Calidad** | Usabilidad (RNF09) |
+| **Escenario** | Un estudiante de primer semestre usa el sistema por primera vez |
+| **Estímulo** | Estudiante intenta inscribirse en cursos sin experiencia previa con el sistema |
+| **Fuente del Estímulo** | Estudiante nuevo sin entrenamiento previo |
+| **Entorno** | Primera vez usando el sistema durante período de inscripciones |
+| **Artefacto** | Interfaz de usuario completa del estudiante |
+| **Respuesta** | El usuario completa la inscripción exitosamente sin ayuda externa |
+| **Medida de Respuesta** | • Inscripción completada en máximo 3 clics principales<br>• 90% de usuarios nuevos completan proceso en ≤ 10 minutos<br>• Elementos de navegación intuitivos y claramente etiquetados<br>• Mensajes de ayuda contextual disponibles |
 
 ---
 
-## EC-11: Modificabilidad del sistema
+## EC-11: Accesibilidad para usuarios con discapacidad
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-11 |
-| **Atributo de Calidad** | Modificabilidad (RNF09) |
-| **Escenario** | Se requiere agregar un nuevo tipo de filtro de búsqueda |
-| **Estímulo** | El departamento académico solicita filtrar por "tipo de evaluación" |
-| **Fuente del Estímulo** | Solicitud de cambio del área académica |
-| **Entorno** | Sistema en producción con usuarios activos |
-| **Artefacto** | Módulo de búsqueda y filtros |
-| **Respuesta** | El cambio se implementa sin afectar funcionalidad existente |
-| **Medida de Respuesta** | • La modificación se completa en menos de 8 horas de desarrollo<br>• No requiere cambios en más de 3 componentes<br>• Las pruebas de regresión pasan al 100%<br>• El despliegue se realiza sin downtime |
+| **Atributo de Calidad** | Usabilidad (RNF10) |
+| **Escenario** | Un estudiante con discapacidad visual navega el sistema usando lector de pantalla |
+| **Estímulo** | Estudiante utiliza software lector de pantalla para consultar horarios de cursos |
+| **Fuente del Estímulo** | Estudiante con discapacidad visual usando tecnología asistiva |
+| **Entorno** | Uso normal del sistema con herramientas de accesibilidad |
+| **Artefacto** | Interfaz web completa y elementos de accesibilidad |
+| **Respuesta** | El sistema es completamente navegable y funcional con lector de pantalla |
+| **Medida de Respuesta** | • 100% cumplimiento con estándares WCAG 2.1 nivel AA<br>• Navegación completa por teclado sin necesidad de mouse<br>• Etiquetas alt descriptivas en todas las imágenes<br>• Contraste de colores con ratio mínimo 4.5:1 |
 
 ---
 
-## EC-12: Integridad de datos en lista de espera
+## EC-12: Compatibilidad cross-browser
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-12 |
-| **Atributo de Calidad** | Integridad (RNF04) |
-| **Escenario** | Se libera un cupo y debe asignarse según orden de lista de espera |
-| **Estímulo** | Un estudiante cancela su inscripción liberando un cupo |
-| **Fuente del Estímulo** | Estudiante inscrito realizando cancelación |
-| **Entorno** | Sistema con lista de espera activa de 15 estudiantes |
-| **Artefacto** | Motor de lista de espera y sistema de notificaciones |
-| **Respuesta** | El sistema asigna el cupo al siguiente estudiante elegible automáticamente |
-| **Medida de Respuesta** | • La asignación ocurre en menos de 5 segundos<br>• Se respeta estrictamente el orden de la lista<br>• Se validan prerrequisitos y conflictos antes de asignar<br>• El estudiante asignado recibe notificación inmediata |
+| **Atributo de Calidad** | Usabilidad (RNF11) |
+| **Escenario** | Usuarios acceden al sistema desde diferentes navegadores web |
+| **Estímulo** | Estudiantes y administradores usan Chrome, Firefox, Safari y Edge para acceder |
+| **Fuente del Estímulo** | Usuarios con preferencias diversas de navegador |
+| **Entorno** | Navegadores en versiones actuales y 2 versiones anteriores |
+| **Artefacto** | Aplicación web completa |
+| **Respuesta** | El sistema funciona consistentemente en todos los navegadores soportados |
+| **Medida de Respuesta** | • 100% de funcionalidades disponibles en todos los navegadores soportados<br>• Interfaz visual consistente entre navegadores<br>• Tiempos de carga similares independiente del navegador<br>• Pruebas automatizadas ejecutadas en todos los navegadores |
 
 ---
 
-## EC-13: Privacidad de datos personales
+## EC-13: Adaptabilidad a dispositivos móviles
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-13 |
-| **Atributo de Calidad** | Seguridad/Privacidad (RNF01) |
-| **Escenario** | Un usuario intenta acceder a información de otro estudiante |
-| **Estímulo** | Un estudiante intenta ver el horario o datos de inscripción de otro |
-| **Fuente del Estímulo** | Estudiante autenticado intentando acceso no autorizado |
-| **Entorno** | Sistema en operación normal |
-| **Artefacto** | Sistema de control de acceso y autorización |
-| **Respuesta** | El sistema bloquea el acceso y registra el intento |
-| **Medida de Respuesta** | • Acceso denegado inmediatamente<br>• Se registra el intento en log de seguridad<br>• Mensaje: "No tiene permisos para acceder a esta información"<br>• Solo datos propios o públicos autorizados son visibles |
+| **Atributo de Calidad** | Usabilidad (RNF12) |
+| **Escenario** | Un estudiante consulta horarios desde su teléfono móvil |
+| **Estímulo** | Estudiante accede al sistema desde dispositivo móvil con pantalla de 375px |
+| **Fuente del Estímulo** | Estudiante usando dispositivo móvil |
+| **Entorno** | Acceso móvil en condiciones normales de uso |
+| **Artefacto** | Interfaz web responsiva |
+| **Respuesta** | El sistema se adapta automáticamente al tamaño de pantalla |
+| **Medida de Respuesta** | • Funcionalidad completa en dispositivos desde 320px hasta 4K<br>• Elementos táctiles de mínimo 44px para fácil interacción<br>• Menús y navegación optimizados para pantalla táctil<br>• Carga optimizada para conexiones móviles |
 
 ---
 
-## EC-14: Portabilidad de datos
+## EC-14: Comprensión de arquitectura por nuevo desarrollador
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-14 |
-| **Atributo de Calidad** | Portabilidad (RNF10) |
-| **Escenario** | Un estudiante desea exportar su horario a calendario externo |
-| **Estímulo** | El estudiante solicita exportar a Google Calendar o Outlook |
-| **Fuente del Estímulo** | Estudiante autenticado con cursos inscritos |
-| **Entorno** | Sistema en operación normal |
-| **Artefacto** | Módulo de exportación y generación de archivos |
-| **Respuesta** | El sistema genera archivo .ics compatible con calendarios externos |
-| **Medida de Respuesta** | • El archivo se genera en menos de 3 segundos<br>• Incluye todos los cursos con horarios, ubicaciones y docentes<br>• El formato es compatible con Google Calendar, Outlook e iCal<br>• La descarga es exitosa en el primer intento |
+| **Atributo de Calidad** | Mantenibilidad (RNF13) |
+| **Escenario** | Un desarrollador nuevo se incorpora al equipo de desarrollo |
+| **Estímulo** | Desarrollador necesita entender la arquitectura para implementar nueva funcionalidad |
+| **Fuente del Estímulo** | Nuevo miembro del equipo de desarrollo |
+| **Entorno** | Ambiente de desarrollo con documentación disponible |
+| **Artefacto** | Código fuente, documentación técnica y diagramas de arquitectura |
+| **Respuesta** | El desarrollador comprende la arquitectura usando solo la documentación |
+| **Medida de Respuesta** | • Implementa funcionalidad simple en 2 días usando solo documentación<br>• Documentación técnica completa y actualizada disponible<br>• Diagramas de arquitectura claros y comprensibles<br>• Comentarios en código para funciones complejas |
 
 ---
 
-## EC-15: Auditabilidad de operaciones críticas
+## EC-15: Actualización modular sin impacto
 
-| Atributo | Descripción |
-|----------|-------------|
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
 | **Identificador** | EC-15 |
-| **Atributo de Calidad** | Auditabilidad (RNF11) |
-| **Escenario** | Se requiere auditar todas las inscripciones de un período |
-| **Estímulo** | El administrador solicita reporte de auditoría de inscripciones |
-| **Fuente del Estímulo** | Administrador académico |
-| **Entorno** | Sistema después de finalizado período de inscripciones |
-| **Artefacto** | Sistema de logs y módulo de auditoría |
-| **Respuesta** | El sistema genera reporte completo con trazabilidad de todas las operaciones |
-| **Medida de Respuesta** | • El reporte incluye: usuario, fecha/hora, acción, resultado<br>• Se pueden filtrar por estudiante, curso, fecha o tipo de operación<br>• Los logs son inmutables y firmados digitalmente<br>• El reporte se genera en menos de 30 segundos |
+| **Atributo de Calidad** | Mantenibilidad (RNF14) |
+| **Escenario** | Se requiere actualizar la integración con nueva pasarela de pagos |
+| **Estímulo** | Equipo de desarrollo actualiza módulo de pagos con nueva funcionalidad |
+| **Fuente del Estímulo** | Requerimiento de actualización de integración externa |
+| **Entorno** | Sistema en producción con usuarios activos |
+| **Artefacto** | Módulo de pagos y arquitectura modular del sistema |
+| **Respuesta** | El módulo se actualiza sin afectar el funcionamiento de otros componentes |
+| **Medida de Respuesta** | • Actualización completada sin impacto en otros módulos<br>• Deployment sin tiempo de inactividad<br>• Rollback disponible en caso de problemas<br>• Pruebas unitarias de módulo pasan al 100% |
 
 ---
 
-## Matriz de Atributos de Calidad
+## EC-16: Diagnóstico rápido usando logs
 
-| ID | Atributo de Calidad | Prioridad | Historia(s) Relacionada(s) |
-|----|---------------------|-----------|----------------------------|
-| EC-01 | Seguridad | Alta | HU-015 |
-| EC-02 | Desempeño | Alta | HU-001, HU-002 |
-| EC-03 | Disponibilidad | Crítica | HU-005, HU-006 |
-| EC-04 | Integridad | Crítica | HU-007 |
-| EC-05 | Seguridad | Crítica | HU-009 |
-| EC-06 | Consistencia | Crítica | HU-005, HU-006 |
-| EC-07 | Accesibilidad | Alta | HU-014 |
-| EC-08 | Escalabilidad | Alta | HU-005, HU-006 |
-| EC-09 | Recuperabilidad | Alta | Todas |
-| EC-10 | Usabilidad | Media | HU-024, HU-025 |
-| EC-11 | Modificabilidad | Media | HU-013 |
-| EC-12 | Integridad | Alta | HU-006 |
-| EC-13 | Privacidad | Alta | HU-015 |
-| EC-14 | Portabilidad | Baja | HU-020 |
-| EC-15 | Auditabilidad | Media | HU-013 |
-
----
+| **Atributo** | **Descripción** |
+|--------------|-----------------|
+| **Identificador** | EC-16 |
+| **Atributo de Calidad** | Mantenibilidad (RNF15) |
+| **Escenario** | Un estudiante reporta error durante proceso de inscripción |
+| **Estímulo** | Administrador del sistema necesita investigar la causa de un error reportado |
+| **Fuente del Estímulo** | Administrador de sistemas investigando incidente |
+| **Entorno** | Post-incidente con necesidad de diagnóstico rápido |
+| **Artefacto** | Sistema de logging y herramientas de monitoreo |
+| **Respuesta** | Los logs permiten identificar la causa exacta del problema |
+| **Medida de Respuesta** | • Error identificado y diagnosticado en ≤ 15 minutos<br>• Logs estructurados con niveles apropiados (ERROR, WARN, INFO)<br>• Información de contexto suficiente para reproducir el problema<br>• Búsqueda eficiente en logs centralizados |

@@ -1,448 +1,263 @@
-# Historias de Usuario - Sistema de Inscripción Académica
+# Historias de Usuario - Plataforma de Inscripción a Cursos Universitarios
 
----
+## HU-001: Registro de estudiantes
 
-## Épica A: Descubrir y planear cursos
-
-### HU-001: Buscar cursos
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-001 |
-| **Nombre** | Buscar cursos |
-| **Descripción** | Como **estudiante** quiero **buscar cursos por nombre, código, facultad, créditos y modalidad** para **identificar opciones que me sirvan** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Al ingresar un término válido, se listan cursos coincidentes con nombre, código o palabras clave.
-2. El listado muestra: nombre, código, créditos, cupos disponibles, horario resumido, prerrequisitos.
-3. Si no hay resultados, se muestra mensaje y sugerencias (ortografía, filtros).
+| **Nombre** | Registro de estudiantes |
+| **Descripción** | Como **estudiante nuevo** quiero **crear una cuenta en la plataforma** para **poder acceder al sistema e inscribirme en cursos** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. El formulario requiere campos obligatorios: nombre, apellidos, documento, email, carrera, contraseña<br>2. Se valida que el email y documento no estén previamente registrados<br>3. La contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial<br>4. Se envía email de verificación tras registro exitoso<br>5. Se muestra mensaje de confirmación con instrucciones de activación |
 
 ---
 
-### HU-002: Filtrar y ordenar resultados
+## HU-002: Autenticación de usuarios
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-002 |
-| **Nombre** | Filtrar y ordenar resultados |
-| **Descripción** | Como **estudiante** quiero **filtrar por horarios, créditos, modalidad, campus y ordenar por popularidad o nombre** para **refinar mi plan** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Puedo combinar múltiples filtros y ver cuántos cursos cumplen.
-2. El ordenamiento se mantiene al cambiar filtros.
-3. "Limpiar filtros" restaura el listado completo.
+| **Nombre** | Autenticación de usuarios |
+| **Descripción** | Como **usuario registrado** quiero **iniciar sesión con mis credenciales** para **acceder a las funcionalidades según mi rol** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. El login requiere email y contraseña válidos<br>2. Se redirige al dashboard correspondiente según el rol (estudiante/administrador)<br>3. Tras 5 intentos fallidos se bloquea la cuenta por 15 minutos<br>4. La sesión expira automáticamente tras 2 horas de inactividad<br>5. La opción "Recordar sesión" mantiene acceso por 30 días |
 
 ---
 
-### HU-003: Ver detalle de curso
+## HU-003: Gestión de perfil
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-003 |
-| **Nombre** | Ver detalle de curso |
-| **Descripción** | Como **estudiante** quiero **ver descripción, sílabo, docente, prerrequisitos, correquisitos, horarios, sede, cupos y lista de espera** para **decidir si inscribirme** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Se muestran todos los metadatos del curso y sus grupos/horarios.
-2. Si hay prerrequisitos, se indica si los cumplo según mi historial.
-3. Si hay conflicto de horario con cursos en mi carrito/inscritos, se advierte.
+| **Nombre** | Gestión de perfil |
+| **Descripción** | Como **estudiante** quiero **consultar y actualizar mi información personal** para **mantener mis datos actualizados** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se visualiza toda la información personal, académica y de contacto actual<br>2. Se pueden modificar email, teléfono y foto de perfil directamente<br>3. Los cambios de email requieren verificación mediante código<br>4. Los datos críticos (documento, carrera) requieren solicitud de aprobación administrativa<br>5. Se muestra fecha de última actualización de cada campo |
 
 ---
 
-### HU-004: Planificador/Carrito académico
+## HU-004: Búsqueda de cursos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-004 |
-| **Nombre** | Planificador/Carrito académico |
-| **Descripción** | Como **estudiante** quiero **añadir cursos a un planificador (carrito)** para **simular mi carga y validar choques de horario** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Puedo añadir/remover cursos sin afectar mi matrícula real.
-2. El sistema marca choques de horario y exceso de créditos.
-3. Puedo guardar y recuperar mi plan.
+| **Nombre** | Búsqueda de cursos |
+| **Descripción** | Como **estudiante** quiero **buscar cursos usando diferentes criterios** para **encontrar las materias que necesito** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se puede buscar por nombre, código, facultad, créditos y modalidad<br>2. Los resultados muestran: nombre, código, créditos, cupos disponibles, horario resumido, prerrequisitos<br>3. Se muestran máximo 20 resultados por página con navegación<br>4. Se indica claramente cuando no hay resultados y se sugieren alternativas<br>5. Los filtros avanzados permiten combinar múltiples criterios |
 
 ---
 
-## Épica B: Inscripción y lista de espera
+## HU-005: Consulta de horarios
 
-### HU-005: Inscripción a grupo
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-005 |
-| **Nombre** | Inscripción a grupo |
-| **Descripción** | Como **estudiante** quiero **inscribirme a un grupo específico** para **asegurar mi cupo** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Solo permite inscribir si cumplo prerrequisitos y no hay choque de horario.
-2. Si hay cupos, se confirma y disminuye el cupo disponible.
-3. Si no hay cupo, propone unirse a lista de espera.
+| **Nombre** | Consulta de horarios |
+| **Descripción** | Como **estudiante** quiero **ver horarios detallados de cada curso** para **planificar mi carga académica** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se muestra horario completo: días, horas, aula, edificio y profesor<br>2. La vista de calendario permite comparar múltiples horarios simultáneamente<br>3. Se detectan y resaltan automáticamente los conflictos de horarios<br>4. Se puede exportar el horario en formato PDF<br>5. Se permite sincronización con calendarios externos (Google, Outlook) |
 
 ---
 
-### HU-006: Lista de espera automática
+## HU-006: Verificación de cupos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-006 |
-| **Nombre** | Lista de espera automática |
-| **Descripción** | Como **estudiante** quiero **unirme a la lista de espera** para **ser asignado automáticamente si se libera un cupo** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. La lista es ordenada por timestamp de solicitud y/o prioridad definida por reglamento.
-2. Al liberarse un cupo, el primer estudiante elegible es inscrito automáticamente y notificado.
-3. Si la inscripción automática falla (p. ej., choque nuevo), se salta al siguiente y me notifica el motivo.
+| **Nombre** | Verificación de cupos |
+| **Descripción** | Como **estudiante** quiero **consultar disponibilidad de cupos en tiempo real** para **saber si puedo inscribirme** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se muestra información actualizada: cupos totales, ocupados, disponibles y lista de espera<br>2. La información se actualiza automáticamente cada 30 segundos<br>3. Se muestra alerta visual cuando quedan menos de 5 cupos disponibles<br>4. Se indica posición en lista de espera si el estudiante está registrado<br>5. Se sugieren cursos similares cuando no hay cupos disponibles |
 
 ---
 
-### HU-007: Validación de prerrequisitos
+## HU-007: Inscripción a cursos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-007 |
-| **Nombre** | Validación de prerrequisitos |
-| **Descripción** | Como **sistema (reglas académicas)** quiero **validar prerrequisitos/correquisitos** para **garantizar cumplimiento de mallas** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Bloquea inscripción si falta algún prerrequisito.
-2. Permite excepciones solo con autorización del coordinador (flujo de solicitud).
-3. Muestra mensajes claros de qué falta.
+| **Nombre** | Inscripción a cursos |
+| **Descripción** | Como **estudiante** quiero **inscribirme en cursos disponibles** para **completar mi carga académica** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se validan automáticamente prerrequisitos antes de permitir inscripción<br>2. Se verifica disponibilidad de cupos y ausencia de conflictos de horario<br>3. Se respeta el límite máximo de créditos por semestre según la carrera<br>4. Se muestra resumen completo antes de confirmar la inscripción<br>5. Se genera número de confirmación único tras inscripción exitosa |
 
 ---
 
-## Épica C: Pagos y estados
+## HU-008: Gestión de prerrequisitos
 
-### HU-008: Cálculo de matrícula
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-008 |
-| **Nombre** | Cálculo de matrícula |
-| **Descripción** | Como **estudiante** quiero **ver el costo total según créditos y tarifas** para **saber cuánto pagar** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Calcula automáticamente con base en créditos, exenciones y recargos.
-2. Muestra desglose y fecha límite.
-3. Se recalcula si cambio carga.
+| **Nombre** | Gestión de prerrequisitos |
+| **Descripción** | Como **estudiante** quiero **que se validen automáticamente mis prerrequisitos** para **confirmar elegibilidad de inscripción** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se valida automáticamente aprobación de materias prerrequisito con nota mínima<br>2. Se verifica cumplimiento de créditos mínimos y nivel académico requerido<br>3. Se muestra claramente qué prerrequisitos faltan si no se cumple<br>4. Se indica en qué semestres están disponibles las materias faltantes<br>5. Solo se permite inscripción si se cumplen todos los prerrequisitos |
 
 ---
 
-### HU-009: Pago en línea
+## HU-009: Cancelación de inscripciones
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-009 |
-| **Nombre** | Pago en línea |
-| **Descripción** | Como **estudiante** quiero **pagar con pasarela (PSE/tarjeta)** para **finalizar mi inscripción** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Redirige a pasarela segura y retorna estado (aprobado, rechazado, pendiente).
-2. Al aprobar, estado de matrícula: Activa.
-3. Emite comprobante descargable y correo de confirmación.
+| **Nombre** | Cancelación de inscripciones |
+| **Descripción** | Como **estudiante** quiero **cancelar inscripciones** para **modificar mi carga académica cuando sea necesario** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se permite cancelación solo dentro del plazo académico establecido<br>2. Se muestra información sobre consecuencias antes de confirmar<br>3. Se requiere confirmación mediante contraseña para procesar cancelación<br>4. El cupo se libera inmediatamente y se notifica a lista de espera<br>5. Se registra la cancelación en el historial del estudiante |
 
 ---
 
-## Épica D: Ajustes y bajas (Add/Drop)
+## HU-010: Confirmación por email
 
-### HU-010: Modificar carga (cambio de grupo)
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-010 |
-| **Nombre** | Modificar carga (cambio de grupo) |
-| **Descripción** | Como **estudiante** quiero **cambiar de grupo dentro del mismo curso** para **ajustar mi horario** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Verifica cupo y choques antes de confirmar.
-2. Mantiene historial de cambios.
-3. Si el nuevo grupo falla validaciones, no ejecuta el cambio.
+| **Nombre** | Confirmación por email |
+| **Descripción** | Como **estudiante** quiero **recibir confirmación automática por email** para **tener respaldo de mi inscripción** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se envía email automático dentro de 5 minutos tras inscripción exitosa<br>2. Incluye detalles completos: curso, horario, aula, profesor, número de confirmación<br>3. Contiene información sobre políticas académicas y fechas límite<br>4. Mantiene formato profesional con imagen corporativa universitaria<br>5. Se puede solicitar reenvío desde el perfil si no se recibe |
 
 ---
 
-### HU-011: Cancelar curso (ventana permitida)
+## HU-011: Notificaciones de cambios
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-011 |
-| **Nombre** | Cancelar curso (ventana permitida) |
-| **Descripción** | Como **estudiante** quiero **cancelar un curso dentro de fechas** para **evitar afectación académica o económica** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Verifica si estoy dentro de la ventana; si no, muestra procedimiento alterno (solicitud).
-2. Ajusta costos si la política aplica.
-3. Notifica a docente/registro si corresponde.
+| **Nombre** | Notificaciones de cambios |
+| **Descripción** | Como **estudiante inscrito** quiero **recibir alertas sobre cambios** para **estar informado de modificaciones importantes** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se notifica inmediatamente por email y plataforma sobre cambios críticos<br>2. Se incluyen detalles específicos del cambio y motivo si está disponible<br>3. Se requiere confirmación de lectura para cambios importantes<br>4. Se mantiene historial organizado por fecha y tipo de cambio<br>5. Se pueden configurar preferencias de notificación por tipo de alerta |
 
 ---
 
-## Épica E: Soporte, notificaciones y auditoría
+## HU-012: Creación de cursos
 
-### HU-012: Notificaciones
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-012 |
-| **Nombre** | Notificaciones |
-| **Descripción** | Como **estudiante** quiero **recibir notificaciones por correo/app** para **enterarme de cupos, pagos, cambios** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Notifica: inscripción, fallas por prerrequisito, cupo liberado, pago, add/drop.
-2. Permite configurar canales (email, push).
-3. Registra auditoría de envíos.
+| **Nombre** | Creación de cursos |
+| **Descripción** | Como **administrador académico** quiero **crear nuevos cursos** para **ampliar la oferta educativa** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se completa información obligatoria: nombre, código único, créditos, departamento, modalidad<br>2. Se configuran prerrequisitos mediante interfaz intuitiva de selección<br>3. Se valida unicidad del código y rangos válidos de créditos<br>4. Se muestra vista previa completa antes de confirmación final<br>5. El curso se crea en estado inactivo con opción de activación inmediata |
 
 ---
 
-### HU-013: Panel del administrador
+## HU-013: Modificación de cursos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-013 |
-| **Nombre** | Panel del administrador |
-| **Descripción** | Como **administrador académico** quiero **gestionar cursos, cupos, horarios y reglas** para **mantener la oferta al día** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. CRUD de cursos, grupos, cupos y docentes.
-2. Reglas de prerrequisito/correquisitos editables con versionado.
-3. Reportes de ocupación y listas de espera.
+| **Nombre** | Modificación de cursos |
+| **Descripción** | Como **administrador académico** quiero **editar información de cursos** para **mantener datos actualizados** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se pueden modificar todos los campos excepto el código único del curso<br>2. Se alerta sobre impacto cuando hay estudiantes inscritos<br>3. Se registra historial completo de cambios con fecha y usuario responsable<br>4. Se generan notificaciones automáticas a estudiantes afectados<br>5. Los cambios se reflejan inmediatamente en el catálogo público |
 
 ---
 
-### HU-014: Accesibilidad y seguridad (NFR convertidos a HU operativas)
+## HU-014: Activación de cursos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-014 |
-| **Nombre** | Accesibilidad y seguridad |
-| **Descripción** | Como **usuario con lector de pantalla** quiero **navegar la plataforma con WCAG AA** para **poder inscribirme sin barreras** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Todo contenido es accesible vía teclado y ARIA.
-2. Contrastes cumplen AA.
-3. Formularios tienen labels y errores descriptivos.
+| **Nombre** | Activación de cursos |
+| **Descripción** | Como **administrador académico** quiero **activar cursos** para **hacerlos disponibles para inscripción** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se valida información mínima completa antes de activar<br>2. El curso aparece inmediatamente en el catálogo público<br>3. Se notifica automáticamente a estudiantes en lista de espera<br>4. Se registra la activación en logs del sistema<br>5. El curso comienza a aparecer en reportes de cursos activos |
 
 ---
 
-### HU-015: Sesión y roles
+## HU-015: Desactivación de cursos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-015 |
-| **Nombre** | Sesión y roles |
-| **Descripción** | Como **usuario autenticado** quiero **iniciar sesión con SSO y tener permisos por rol** para **acceder a funciones correspondientes** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. SSO (p. ej., OAuth/IdP institucional).
-2. Roles: Estudiante, Docente, Admin.
-3. Sesiones expiran por inactividad con reautenticación.
+| **Nombre** | Desactivación de cursos |
+| **Descripción** | Como **administrador académico** quiero **desactivar cursos temporalmente** para **suspender nuevas inscripciones** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se requiere motivo obligatorio para proceder con la desactivación<br>2. Se mantienen inscripciones existentes al desactivar<br>3. Se oculta inmediatamente del catálogo público<br>4. Se notifica automáticamente a todos los estudiantes inscritos<br>5. Se puede reactivar posteriormente manteniendo toda la configuración |
 
 ---
 
-## Épica F: Comunicación y colaboración
+## HU-016: Asignación de profesores
 
-### HU-016: Comunicación con docentes
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-016 |
-| **Nombre** | Comunicación con docentes |
-| **Descripción** | Como **estudiante** quiero **enviar mensajes o consultas al docente del curso** para **resolver dudas antes de inscribirme o durante el curso** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Puedo enviar mensajes desde la vista del curso con mi identificación.
-2. El docente recibe notificación y puede responder.
-3. Se mantiene historial de conversaciones por curso.
+| **Nombre** | Asignación de profesores |
+| **Descripción** | Como **administrador académico** quiero **asignar profesores a cursos** para **completar la información académica** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se puede buscar profesores por departamento, especialidad y disponibilidad<br>2. Se validan automáticamente conflictos de horarios del profesor<br>3. Se pueden asignar múltiples profesores con roles específicos (titular, auxiliar)<br>4. Se notifica automáticamente al profesor asignado<br>5. Se mantiene historial de asignaciones por curso y profesor |
 
 ---
 
-### HU-017: Compartir horario
+## HU-017: Configuración de horarios
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-017 |
-| **Nombre** | Compartir horario |
-| **Descripción** | Como **estudiante** quiero **compartir mi horario planificado con amigos o asesores** para **coordinar actividades o recibir retroalimentación** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Genero un enlace público temporal de mi horario.
-2. El enlace muestra solo información básica (cursos, horarios).
-3. Puedo revocar el acceso cuando desee.
+| **Nombre** | Configuración de horarios |
+| **Descripción** | Como **administrador académico** quiero **definir horarios de cursos** para **organizar la programación académica** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se usa interfaz visual tipo calendario para programar horarios<br>2. Se valida automáticamente disponibilidad de aulas con capacidad adecuada<br>3. Se detectan y resaltan conflictos de horarios automáticamente<br>4. Se pueden configurar patrones recurrentes y fechas de excepción<br>5. Se genera vista previa del calendario completo antes de confirmar |
 
 ---
 
-## Épica G: Análisis y recomendaciones
+## HU-018: Gestión de cupos
 
-### HU-018: Historial académico integrado
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-018 |
-| **Nombre** | Historial académico integrado |
-| **Descripción** | Como **estudiante** quiero **ver mi progreso curricular y cursos pendientes** para **planificar mejor mi ruta académica** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Muestra créditos aprobados, pendientes y en curso.
-2. Indica cursos obligatorios vs electivos faltantes.
-3. Calcula créditos necesarios para graduación.
+| **Nombre** | Gestión de cupos |
+| **Descripción** | Como **administrador académico** quiero **establecer límites de estudiantes** para **controlar la capacidad por curso** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se define número máximo considerando capacidad del aula y tipo de curso<br>2. Se valida que no exceda la capacidad física del espacio asignado<br>3. Se puede habilitar lista de espera con criterios de prioridad<br>4. Se reciben alertas cuando quedan menos del 20% de cupos<br>5. Se permite ajustar cupos respetando inscripciones existentes |
 
 ---
 
-### HU-019: Recomendaciones de cursos
+## HU-019: Reportes de inscripciones
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-019 |
-| **Nombre** | Recomendaciones de cursos |
-| **Descripción** | Como **estudiante** quiero **recibir sugerencias de cursos basadas en mi historial** para **descubrir opciones relevantes que no había considerado** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Sugiere cursos según mi programa y semestre actual.
-2. Considera prerrequisitos cumplidos y carga académica típica.
-3. Incluye cursos populares entre estudiantes similares.
+| **Nombre** | Reportes de inscripciones |
+| **Descripción** | Como **administrador académico** quiero **generar reportes detallados** para **analizar demanda y tomar decisiones** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se generan reportes por curso con estadísticas de demanda y ocupación<br>2. Se incluyen comparativas históricas y análisis de tendencias<br>3. Se pueden generar reportes individuales por estudiante<br>4. Se exporta en múltiples formatos: PDF, Excel, CSV<br>5. Se incluyen gráficos y recomendaciones basadas en datos históricos |
 
 ---
 
-## Épica H: Integración y exportación
+## HU-020: Integración de pagos
 
-### HU-020: Integración con calendario personal
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-020 |
-| **Nombre** | Integración con calendario personal |
-| **Descripción** | Como **estudiante** quiero **exportar mi horario a Google Calendar/Outlook** para **tener toda mi agenda en un solo lugar** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Genero archivo .ics con todos mis cursos inscritos.
-2. Incluye ubicaciones, docentes y detalles del curso.
-3. Se actualiza automáticamente si hay cambios.
+| **Nombre** | Integración de pagos |
+| **Descripción** | Como **estudiante** quiero **realizar pagos en línea seguros** para **completar inscripción en cursos de extensión** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se muestran múltiples métodos de pago con desglose completo de costos<br>2. Se utiliza conexión segura cumpliendo estándares PCI DSS<br>3. Se recibe confirmación en tiempo real del estado del pago<br>4. Se permite reintentos automáticos en caso de fallas<br>5. La inscripción se activa automáticamente tras pago exitoso |
 
 ---
 
-### HU-021: Reportes personalizados
+## HU-021: Confirmación de pagos
 
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-021 |
-| **Nombre** | Reportes personalizados |
-| **Descripción** | Como **estudiante** quiero **generar reportes de mi carga académica y costos** para **presentar a padres, empleadores o para trámites** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Genero PDF con horario, cursos, créditos y costos.
-2. Incluye información de contacto de docentes si autorizo.
-3. Tiene formato oficial de la universidad.
+| **Nombre** | Confirmación de pagos |
+| **Descripción** | Como **estudiante** quiero **verificar el estado de mis pagos** para **confirmar procesamiento correcto** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se muestra historial completo con fecha, monto, método y estado de cada pago<br>2. La información se actualiza en tiempo real desde la pasarela de pago<br>3. Se pueden consultar detalles específicos incluyendo referencias bancarias<br>4. Se incluyen filtros por fecha, curso, estado y monto<br>5. Se reciben notificaciones automáticas por cambios de estado |
 
 ---
 
-## Épica I: Funcionalidades avanzadas del administrador
+## HU-022: Facturación
 
-### HU-022: Análisis predictivo de demanda
-
-| Campo | Descripción |
-|-------|-------------|
+| **Campo** | **Descripción** |
+|-----------|-----------------|
 | **Identificador** | HU-022 |
-| **Nombre** | Análisis predictivo de demanda |
-| **Descripción** | Como **administrador académico** quiero **ver proyecciones de demanda de cursos** para **ajustar cupos y planificar ofertas futuras** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Muestra tendencias históricas de inscripción por curso.
-2. Identifica cursos con alta demanda vs baja oferta.
-3. Sugiere ajustes de cupos basados en patrones.
-
----
-
-### HU-023: Gestión de excepciones
-
-| Campo | Descripción |
-|-------|-------------|
-| **Identificador** | HU-023 |
-| **Nombre** | Gestión de excepciones |
-| **Descripción** | Como **coordinador académico** quiero **aprobar excepciones a prerrequisitos de forma masiva** para **agilizar casos especiales durante inscripciones** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Veo solicitudes pendientes con justificación del estudiante.
-2. Puedo aprobar/rechazar con comentarios.
-3. Se registra auditoría de todas las decisiones.
-
----
-
-## Épica J: Experiencia móvil y offline
-
-### HU-024: Funcionalidad offline básica
-
-| Campo | Descripción |
-|-------|-------------|
-| **Identificador** | HU-024 |
-| **Nombre** | Funcionalidad offline básica |
-| **Descripción** | Como **estudiante** quiero **consultar mi horario sin conexión** para **acceder a información básica en cualquier momento** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. La app guarda mi horario actual en caché.
-2. Muestra información básica sin internet.
-3. Se sincroniza automáticamente al reconectar.
-
----
-
-### HU-025: Notificaciones push móviles
-
-| Campo | Descripción |
-|-------|-------------|
-| **Identificador** | HU-025 |
-| **Nombre** | Notificaciones push móviles |
-| **Descripción** | Como **estudiante** quiero **recibir notificaciones push en mi móvil** para **estar al tanto de cambios importantes inmediatamente** |
-| **Wireframe** | 🔲 PENDIENTE |
-
-#### Criterios de Aceptación
-
-1. Recibo alertas de cupos liberados, cambios de horario.
-2. Puedo configurar tipos de notificaciones que deseo.
-3. Las notificaciones incluyen acciones rápidas cuando aplique.
-
----
+| **Nombre** | Facturación |
+| **Descripción** | Como **estudiante** quiero **recibir comprobante automático** para **tener respaldo fiscal de la transacción** |
+| **Wireframe** |  PENDIENTE |
+| **Criterios de Aceptación** | 1. Se genera factura automática con numeración única tras pago exitoso<br>2. Incluye información fiscal completa cumpliendo normativas tributarias<br>3. Se puede descargar en formato PDF con diseño profesional<br>4. Se envía automáticamente por email dentro de 10 minutos<br>5. Se mantiene historial de todas las facturas con funcionalidad de búsqueda |

@@ -35,3 +35,6 @@ Sistema integral desarrollado con **Spring Boot + MongoDB** que permite a estudi
 
 ---
 **Desarrollado por:** Miguel Mendoza | **Fecha:** Noviembre 2024
+
+---
+## Enlace al video explicativo : https://youtu.be/gEH2Fo3GNVA

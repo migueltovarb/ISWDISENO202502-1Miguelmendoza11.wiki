@@ -11,4 +11,4 @@
 ![Vista Desarrollo FINAL](https://github.com/user-attachments/assets/89872882-6f27-48ab-8ead-cad1b57119c5)
 
 # Diagrama de Despliegue
-![despliegue](https://github.com/user-attachments/assets/be226c6c-6e2e-4641-8ac5-7c08c78c99df)
+![Despliegue Diagrama](https://github.com/user-attachments/assets/937f681b-5faa-4315-b030-6903291f1c74)
